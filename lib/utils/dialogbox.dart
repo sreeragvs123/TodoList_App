@@ -1,10 +1,20 @@
 import "package:flutter/material.dart";
+import "package:todoapp/pages/homepage.dart";
 import "package:todoapp/utils/button.dart";
 
 
 
 class DialogBox extends StatelessWidget {
-  const DialogBox({super.key});
+  TextEditingController controller;
+  VoidCallback onSave;
+
+  DialogBox({
+    super.key,
+    required this.controller,
+    required this.onSave,
+    });
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +26,7 @@ class DialogBox extends StatelessWidget {
         child :Column(
           children: [
             TextField(
-              controller: TextEditingController(),
+              controller: controller,
               decoration: InputDecoration(
                 hintText: "Add new task ",
               ),
@@ -26,9 +36,9 @@ class DialogBox extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Button(title :"Sumit"),
-                SizedBox(width:10),
-                Button(title :"Cancel"),
+                Button(title :"Sumit",onPressed :onSave),
+                const SizedBox(width:10),
+                Button(title :"Cancel",onPressed :() => Navigator.pop(context)),
               ],
             ),
             

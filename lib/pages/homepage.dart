@@ -14,17 +14,30 @@ class Homepage extends StatefulWidget {
 
 class _HomepageState extends State<Homepage> {
 
+  final myController = TextEditingController();
+
   //list of Todo Tassks
   List TodoData =[
-    ["Make a diary",true],
-    ["Make a note",true],
+    ["Make a diary",false],
+    ["Make a note",false],
   ];
+
+  void addNewTask(){
+    setState(() {
+      TodoData.add([myController.text,false]);
+      myController.clear();
+    });
+    Navigator.pop(context);
+  }
   
   void createNewTask(BuildContext context){
     showDialog(
       context: context,
       builder: (_){
-        return DialogBox();
+        return DialogBox(
+          controller: myController,
+          onSave: ()=>addNewTask(),
+        );
       });
 
   }
