@@ -19,7 +19,7 @@ class TodoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),//will add Padding Outside the Container
+      padding: const EdgeInsets.only(left:20,right:20,top:25),//will add Padding Outside the Container
       child: Container(
         padding : EdgeInsets.all(24),//will add Padding within the Container
         decoration : BoxDecoration(
@@ -32,6 +32,7 @@ class TodoTile extends StatelessWidget {
             Text(taskName,
               style: TextStyle(
               fontWeight: FontWeight.w500,
+              decoration: taskCompleted ? TextDecoration.lineThrough:TextDecoration.none,
             )),
           ],
         ),

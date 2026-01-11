@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
-import "package:todoapp/utils/TodoTile.dart";
+import "package:todoapp/utils/todotile.dart";
+import "package:todoapp/utils/dialogbox.dart";
 
 
 
@@ -15,9 +16,18 @@ class _HomepageState extends State<Homepage> {
 
   //list of Todo Tassks
   List TodoData =[
-    ["Make a diary",false],
-    ["Make a note",false],
+    ["Make a diary",true],
+    ["Make a note",true],
   ];
+  
+  void createNewTask(BuildContext context){
+    showDialog(
+      context: context,
+      builder: (_){
+        return DialogBox();
+      });
+
+  }
 
   //checkbox was tapped
   void checkBoxTapped(bool? value,int index){
@@ -32,7 +42,6 @@ class _HomepageState extends State<Homepage> {
     return Scaffold(
 
 
-
       appBar : AppBar(
         title: Text('TO DO',
         style : TextStyle(
@@ -44,6 +53,13 @@ class _HomepageState extends State<Homepage> {
       ),
 
 
+    floatingActionButton: FloatingActionButton(
+      backgroundColor: Colors.amberAccent,
+      onPressed:()=>createNewTask(context),
+      
+      child:Icon(Icons.add),
+    ),
+
 
       body : ListView.builder(
         itemCount: TodoData.length,
@@ -54,14 +70,9 @@ class _HomepageState extends State<Homepage> {
             onChanged: (value) => checkBoxTapped(value,index));
         },
       )
-
-
-
-
     );
-
-
 
 
   }
 }
+
